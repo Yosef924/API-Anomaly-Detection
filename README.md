@@ -1,83 +1,90 @@
-# Person 2 — Model Training and Evaluation
+# PERSON 3 — Explainability & Prediction Interface
 
-This repository contains **only Person 2's model-training/evaluation deliverables**:
-five-classifier comparison, tuning, grouped cross-validation, over/under-fitting
-checks, robustness/ablation experiments, threshold analysis, and test evaluation.
+## 1. Project Responsibility
 
-## Scope and dependencies
+Person 3 is responsible for explaining the overall machine learning model behaviour and individual predictions, developing the prediction interface, and integrating the final system.
 
-This work depends on Person 1's `person1_deliverables/` folder, especially
-`preprocessing.py`, `train.csv`, `test.csv`, and the precomputed group-aware CV
-fold assignments. Those files are intentionally not included because this
-repository is limited to Person 2's contribution. Obtain them from the team
-handoff using the approved data-sharing method, and place `person1_deliverables/`
-next to the notebook before running it.
+## 2. Tasks
 
-Person 2 does not include Person 3's Streamlit application or SHAP integration.
+### 2.1 Model Explainability
+- Use SHAP (SHapley Additive exPlanations) to explain overall model behaviour and individual predictions.
+- Use feature importance to identify the most influential behavioural features.
+- Analyze how individual features contribute to Normal and Outlier predictions.
+- Explain the model's decision-making process using visualizations.
 
-## Contents
+### 2.2 Prediction Interface
+- Build an interactive Streamlit application.
+- Load the saved machine learning model and preprocessing pipeline.
+- Allow users to enter API behavioural features manually.
+- Support CSV file upload and prediction for selected records.
+- Validate user inputs and required CSV columns.
+- Display the predicted class: Normal or Outlier.
+- Display the estimated model score for the Outlier class.
+- Display the most influential features using SHAP explanations.
 
-- `notebooks/02_Model_Training_and_Evaluation.ipynb`: complete Person 2 workflow.
-- `src/`: Person 2's feature schema, model-selection metadata, SHAP background
-  sample and demo examples.
-- `results/tables/`: CV, tuning, test, ablation and per-origin metrics.
-- `results/figures/`: evaluation figures.
-- `config/experiment.json`: documented seed and model-selection settings.
+### 2.3 Testing & Integration
+- Test the prediction interface using unseen examples.
+- Verify predictions for both Normal and Outlier records.
+- Test manual input and CSV upload functionality.
+- Verify that individual SHAP explanations correspond to the selected input.
+- Integrate the interface with the saved model and preprocessing pipeline.
+- Prepare the final working application.
 
-## Environment
+## 3. Required Graphs
 
-Use Python 3.12. The notebook reports exact runtime versions of Python, pandas,
-NumPy and scikit-learn when executed. `requirements.txt` pins scikit-learn to
-the version recorded in the Person 2 README (1.9.1); the remaining dependency
-versions must be captured from the original working environment before claiming
-a fully locked/reproducible environment.
+1. **Global Feature Importance:** Explains the overall importance of model features.
+2. **SHAP Summary Plot:** Shows the impact and distribution of feature contributions.
+3. **Individual SHAP Waterfall Plot:** Explains how individual features contribute to a single prediction.
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
+## 4. Libraries & Technologies
 
-## Run
+- SHAP
+- Streamlit
+- Pandas
+- Matplotlib
+- Joblib
+- NumPy
+- Scikit-learn
 
-1. Obtain the approved `person1_deliverables/` folder from the team.
-2. Put it beside this repository's `notebooks/` folder (or adapt the notebook's
-   paths consistently).
-3. Open and run all cells in `notebooks/02_Model_Training_and_Evaluation.ipynb`
-   from the project root, in order.
+## 5. Deliverables
 
-The notebook uses random seed **42**, Person 1's precomputed group-aware
-5-fold split, and an 80/20 group-aware train/test split already created by
-Person 1. It writes generated tables, figures and model artifacts to
-`person2_deliverables/` when run from the original handoff layout.
+| Deliverable | Description |
+|---|---|
+| `app.py` | Interactive Streamlit prediction application |
+| `requirements.txt` | Required Python libraries |
+| `README.md` | Person 3 documentation |
+| Global Feature Importance | Overall model feature importance graph |
+| SHAP Summary Plot | Global SHAP explanation |
+| Individual SHAP Waterfall Plots | Individual prediction explanations |
+| CSV Testing Evidence | Screenshots of prediction tests |
+| Final Integrated Interface | Working application connected to the saved model |
 
-## Main findings and limitations
+## 6. Testing Results
 
-The selected primary model is a depth-2 Decision Tree (gini, `max_depth=2`,
-`min_samples_leaf=1`). The supplied handoff reports 100% test metrics, but the
-tree effectively learns `num_users <= 1 -> Outlier`. This may reflect the
-dataset's label construction or collection process; it is not evidence of
-real-world API attack detection.
+The CSV upload interface was tested using `demo_examples_from_test.csv`.
 
-The secondary feature-ablation experiment removes `num_users` and
-`num_sessions`; its selected Random Forest reports CV F1 0.996 and test F1
-0.997 in the supplied results. It is a secondary robustness experiment, not
-the primary selected model.
+Confirmed test cases:
 
-Label mapping (Attack -> Outlier, Bot -> excluded) requires instructor/team
-confirmation. Only 22 Attack-labelled records were present in the handoff.
-An Outlier prediction is not confirmation of malicious activity.
+| CSV Row | Prediction | Outlier Score | Status |
+|---:|---|---:|---|
+| 1 | Normal | 0.00 | Passed |
+| 2 | Normal | 0.00 | Passed |
+| 3 | Normal | 0.00 | Passed |
+| 6 | Outlier | 1.00 | Passed |
+| 8 | Outlier | 1.00 | Passed |
+| 9 | Outlier | 1.00 | Passed |
+| 10 | Outlier | 1.00 | Passed |
 
-## Reproducibility and remaining requirements
+Rows 4, 5, and 7 are pending verification.
 
-- This repository cannot reproduce the split or preprocessing from raw data
-  alone; Person 1's approved data and preprocessing module are required.
-- Full exact dependency locking remains to be completed from the original
-  environment. Do not claim the requirements file is a complete lockfile.
-- The training workflow is a notebook, not yet refactored into separate
-  modular loading, preprocessing, training and evaluation scripts.
-- Trained `.joblib` models are excluded in accordance with the assignment rule.
-  Regenerate them by running the notebook with the required Person 1 data.
-- Run `ruff check .` after installing Ruff and resolve reported issues before
-  submission.
+## 7. Important Model Considerations
+
+- The selected Decision Tree is strongly influenced by `num_users` in the inspected predictions.
+- The SHAP explanations show how the model reaches its predictions.
+- An Outlier prediction represents an anomaly label, not a confirmed cyberattack.
+- Strong results on the supplied test dataset do not guarantee performance on new APIs, users, or attack scenarios.
+- The model's limitations must be considered when presenting the results.
+
+## 8. Final Objective
+
+Deliver a working Streamlit application that allows users to input API behavioural data, receive Normal or Outlier predictions, view the estimated model score, and understand individual predictions through SHAP explainability.
