@@ -1,0 +1,10 @@
+# Python version and full transitive package lock must be verified on the
+# original training environment before claiming bit-for-bit reproducibility.
+# The notebook reports Python/pandas/NumPy/scikit-learn versions at runtime.
+scikit-learn==1.9.1
+numpy
+pandas
+matplotlib
+seaborn
+joblib
+jupyter

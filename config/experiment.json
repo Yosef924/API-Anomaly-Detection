@@ -1,0 +1,22 @@
+{
+  "random_seed": 42,
+  "cv_folds": 5,
+  "split": "group-aware 80/20 split supplied by Person 1",
+  "primary_model": {
+    "name": "Decision Tree",
+    "criterion": "gini",
+    "max_depth": 2,
+    "min_samples_leaf": 1
+  },
+  "secondary_experiment": {
+    "removed_features": [
+      "num_users",
+      "num_sessions"
+    ],
+    "selected_model": "Random Forest"
+  },
+  "target": {
+    "Normal": 0,
+    "Outlier": 1
+  }
+}

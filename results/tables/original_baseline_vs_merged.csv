@@ -1,0 +1,7 @@
+training_data,test_subset,accuracy,precision,recall,f1,specificity,fpr,roc_auc,pr_auc,TN,FP,FN,TP,test_records
+trained on original (supervised) data only,all,0.7483927527761542,0.7372596887397009,1.0,0.8487616370981907,0.1441351888667992,0.8558648111332008,0.5720675944333996,0.7372596887397009,290,1722,0,4832,6844
+trained on original (supervised) data only,supervised,1.0,1.0,1.0,1.0,1.0,0.0,1.0,1.0,222,0,0,113,335
+trained on original (supervised) data only,remaining,0.7354432324473805,0.7326502095947834,1.0,0.8456989247311828,0.03798882681564246,0.9620111731843576,0.5189944134078213,0.7326502095947834,68,1722,0,4719,6509
+trained on merged data (selected model),all,1.0,1.0,1.0,1.0,1.0,0.0,1.0,1.0,2012,0,0,4832,6844
+trained on merged data (selected model),supervised,1.0,1.0,1.0,1.0,1.0,0.0,1.0,1.0,222,0,0,113,335
+trained on merged data (selected model),remaining,1.0,1.0,1.0,1.0,1.0,0.0,1.0,1.0,1790,0,0,4719,6509

@@ -1,0 +1,4 @@
+dataset_origin,accuracy,precision,recall,f1,specificity,fpr,roc_auc,pr_auc,TN,FP,FN,TP,records,outliers
+supervised,1.0,1.0,1.0,1.0,1.0,0.0,1.0,1.0,222,0,0,113,335,113
+remaining,1.0,1.0,1.0,1.0,1.0,0.0,1.0,1.0,1790,0,0,4719,6509,4719
+all,1.0,1.0,1.0,1.0,1.0,0.0,1.0,1.0,2012,0,0,4832,6844,4832
