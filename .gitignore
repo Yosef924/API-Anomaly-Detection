@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Datasets and trained models
+*.csv
+*.joblib
+*.pkl
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+
+# Archives
+*.zip
