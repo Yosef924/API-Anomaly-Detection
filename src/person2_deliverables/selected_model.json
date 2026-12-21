@@ -1,0 +1,12 @@
+{
+  "selected_model": "Decision Tree",
+  "best_params": {
+    "criterion": "gini",
+    "max_depth": 2,
+    "min_samples_leaf": 1
+  },
+  "selection_rule": "highest mean grouped-5-fold CV F1 (3 decimals); ties: recall, then FPR",
+  "cv_f1_mean": 1.0,
+  "cv_f1_std": 0.0001,
+  "written_before_test_set_opened": true
+}

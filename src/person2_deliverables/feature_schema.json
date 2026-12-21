@@ -1,0 +1,32 @@
+{
+  "input_columns": [
+    "inter_api_access_duration(sec)",
+    "api_access_uniqueness",
+    "sequence_length(count)",
+    "vsession_duration(min)",
+    "ip_type",
+    "num_sessions",
+    "num_users",
+    "num_unique_apis",
+    "source"
+  ],
+  "transformed_feature_names": [
+    "inter_api_access_duration(sec)",
+    "api_access_uniqueness",
+    "sequence_length(count)",
+    "vsession_duration(min)",
+    "num_sessions",
+    "num_users",
+    "num_unique_apis",
+    "ip_type_datacenter",
+    "ip_type_default",
+    "ip_type_google_bot",
+    "ip_type_private_ip",
+    "source_E",
+    "source_F"
+  ],
+  "model": "Decision Tree",
+  "score_method": "predict_proba",
+  "decision_threshold": 0.5,
+  "positive_class": "Outlier (1)"
+}
